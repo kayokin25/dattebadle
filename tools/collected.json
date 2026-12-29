@@ -289,5 +289,12 @@
   "show": 1735,
   "ep": "273,274|493,494",
   "sim": 0.984
+ },
+ "jutsu-chidori-current": {
+  "title": "Chidori Current",
+  "char": "sasuke-uchiha",
+  "show": 1735,
+  "ep": "327,328|547,548",
+  "sim": 0.984
  }
 }

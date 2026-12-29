@@ -97,8 +97,8 @@ function quoteBoard(m) {
   return `<figure class="panel saying"><blockquote>${esc(q.text)}</blockquote><ul class="hints">${hintsOf(m).map(([at, t, v]) => `<li><b>${t}:</b> ${won || k >= at ? esc(v) : `after ${at} misses`}</li>`).join('')}</ul>${won && q.link ? `<p><a href="${esc(q.link)}" target="_blank" rel="noopener noreferrer">Read the fic</a></p>` : ''}</figure>`
 }
 function eyeBoard() {
-  const won = solved('eye'), e = S.eye, zoom = won ? 1 : Math.max(1, e.zoom - misses('eye').length * (e.zoom - 1) / 7)
-  return `<figure class="stage"><div class="screen ${e.wide ? '' : 'old'}"><img src="eyes/${e.file}" alt="Close-up of an eye" style="transform-origin:${e.x}% ${e.y}%;transform:scale(${zoom})"></div><figcaption><p>${won ? '' : 'Each miss zooms out'}</p></figcaption></figure>`
+  const won = solved('eye'), e = S.eye, zoom = won ? 1 : Math.max(e.min, e.zoom - misses('eye').length * (e.zoom - e.min) / 7) // at e.min the second eye is still outside the frame
+  return `<figure class="stage"><div class="screen" style="aspect-ratio:${e.ar};width:min(100%,${Math.round(450 * e.ar)}px);margin:auto"><img src="eyes/${e.file}" alt="Close-up of an eye" style="transform-origin:${e.x}% ${e.y}%;transform:scale(${zoom})"></div><figcaption><p>${won ? '' : 'Each miss zooms out'}</p></figcaption></figure>`
 }
 const missList = m => `<ul class="misses" aria-label="Wrong guesses">${misses(m).reverse().map(c => `<li>${pic(c)}<span>${c.name}</span><b role="img" aria-label="wrong">✕</b></li>`).join('')}</ul>`
 function won(m) {

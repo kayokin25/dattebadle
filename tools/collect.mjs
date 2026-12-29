@@ -1,5 +1,5 @@
 // Finds anime frames and clips through trace.moe (100 free searches a day). Resumable: run once a day until it says "nothing left".
-// node tools/collect.mjs [searches]   Eyes are cut from the portrait frames. Everything lands in tools/inbox/ for a look by eye before it goes to media/.
+// node tools/collect.mjs [searches]   Second eyes come from eyes-wanted.json: the wiki portrait from another period that is not the one in media/faces. Everything lands in tools/inbox/ for a look by eye before it goes to media/.
 import fs from 'fs'
 import { slug } from './characters.mjs'
 const at = f => new URL(f, import.meta.url), json = (f, d) => fs.existsSync(at(f)) ? JSON.parse(fs.readFileSync(at(f))) : d
@@ -10,13 +10,13 @@ const originals = async titles => ((await wiki({ prop: 'pageimages', piprop: 'or
 
 const left = await (await fetch('https://api.trace.moe/me')).json()
 let budget = Math.min(+process.argv[2] || 100, left.quota - left.quotaUsed)
-const have = (dir, id) => fs.existsSync(at(`../media/${dir}/${id}`))
+const eyes = json('../data/eyes.json')
 const jobs = [
   ...json('jutsu-wanted.json', []).map(t => ({ key: 'jutsu-' + slug(t), url: () => originals(t), clip: true, note: { title: t, char: slug(jutsu.find(j => j.title === t)?.users.find(u => cs.some(c => c.name === u)) || '') } })),
-  ...cs.filter(c => !have('faces', c.id + '.jpg')).map(c => ({ key: 'face-' + c.id, tries: raw.find(r => r.name === c.name).images?.length, url: () => raw.find(r => r.name === c.name).images?.at(-1 - (log['face-' + c.id]?.tries || 0)), note: { char: c.id } })),
-].filter(j => !log[j.key] || (log[j.key].tries || 9) < (j.tries || 1))
+  ...Object.entries(json('eyes-wanted.json', {})).filter(([id]) => !eyes.some(e => e.id === id + '-2')).map(([id, url]) => ({ key: 'eye-' + id, url: () => url, note: { char: id } })),
+].filter(j => !log[j.key])
 // Take turns, so every run brings some of each kind
-const kinds = ['jutsu', 'face'].map(k => jobs.filter(j => j.key.startsWith(k + '-'))), order = jobs.map((_, i) => kinds.map(k => k[i])).flat().filter(Boolean)
+const kinds = ['jutsu', 'eye'].map(k => jobs.filter(j => j.key.startsWith(k + '-'))), order = jobs.map((_, i) => kinds.map(k => k[i])).flat().filter(Boolean)
 const until = Date.now() + 9 * 6e4
 for (const j of order) {
   if (budget <= 0 || Date.now() > until) break
@@ -24,7 +24,7 @@ for (const j of order) {
   const r = await (await fetch('https://api.trace.moe/search?url=' + encodeURIComponent(url))).json(); budget--
   if (/quota|limit/i.test(r.error || '')) break
   const hit = r.result?.find(x => [20, 1735].includes(x.anilist))
-  if (!hit || hit.similarity < (j.clip ? .87 : .65)) log[j.key] = { fail: r.error || 'no sure match', tries: (log[j.key]?.tries || 0) + 1, ...j.note }
+  if (!hit || hit.similarity < (j.clip ? .87 : .65)) log[j.key] = { fail: r.error || 'no sure match', ...j.note }
   else {
     fs.writeFileSync(at(`inbox/${j.key}.${j.clip ? 'mp4' : 'jpg'}`), Buffer.from(await (await fetch((j.clip ? hit.video : hit.image) + '?size=l')).arrayBuffer()))
     log[j.key] = { ...j.note, show: hit.anilist, ep: hit.episode, sim: +hit.similarity.toFixed(3) }

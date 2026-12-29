@@ -1,0 +1,12 @@
+<title>Dattebadle</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ff7f11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23ff7f11'/%3E%3Cpath d='M12 12c0-1.400 2.200-1.300 2.400.4.3 2.300-3.400 3.300-5 1.400-2.100-2.600.3-6.500 3.800-6.300 4.400.3 6.100 5.300 3.700 8.600' fill='none' stroke='%2317181c' stroke-width='2.200' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+<div class="bg"><svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" aria-hidden="true"><path id="swirl"/></svg></div>
+<div class="wrap"><header><h1>Dattebadle</h1><button data-progress data-results></button></header><nav data-modes aria-label="Game modes"></nav>
+<main><section class="ask"><p data-prompt></p><form data-guess autocomplete="off"><label class="sr" for="name">Character name</label><input id="name" role="combobox" aria-expanded="false" aria-controls="names" aria-autocomplete="list" placeholder="Type a character’s name"><button class="btn">Guess</button><ul id="names" role="listbox" aria-label="Characters" hidden></ul></form></section>
+<div class="meta"><span data-tries></span><span data-streak></span><span>Next in <span data-count></span></span></div><div data-board></div></main></div>
+<dialog id="results" aria-label="Today’s results"></dialog>
+<script>/*JS*/
+$('#swirl').setAttribute('d', [...Array(1081)].map((_, i) => { const a = i * Math.PI / 108, r = i * .087; return (i ? 'L' : 'M') + (r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1) }).join(''))
+</script>

@@ -1,0 +1,160 @@
+{
+ "drop": [
+  "Demonic Statue of the Outer Path",
+  "King of Hell",
+  "Fire Daimyō (Part I-II)",
+  "Hyūga Elder",
+  "Okisuke",
+  "Genbu",
+  "Mirai Sarutobi",
+  "Gerotora",
+  "Ten-Tails",
+  "Raiga Kurosuki",
+  "Blue B",
+  "Iwashi Tatami",
+  "Tonbo Tobitake"
+ ],
+ "set": {
+  "Naruto Uzumaki": {
+   "rank": [
+    "Genin"
+   ]
+  },
+  "Sasuke Uchiha": {
+   "village": [
+    "Konoha"
+   ],
+   "tags": [
+    "Akatsuki",
+    "Rogue"
+   ],
+   "nature": [
+    "Fire",
+    "Wind",
+    "Lightning",
+    "Earth",
+    "Water",
+    "Yin"
+   ]
+  },
+  "Sakura Haruno": {
+   "clan": [
+    "None"
+   ]
+  },
+  "Temari": {
+   "village": [
+    "Suna"
+   ],
+   "clan": [
+    "None"
+   ]
+  },
+  "Karui": {
+   "village": [
+    "Kumo"
+   ],
+   "clan": [
+    "None"
+   ]
+  },
+  "Kurenai Yūhi": {
+   "clan": [
+    "None"
+   ]
+  },
+  "Sai": {
+   "clan": [
+    "None"
+   ]
+  },
+  "Orochimaru": {
+   "gender": [
+    "Male"
+   ],
+   "kekkei": [
+    "None"
+   ]
+  },
+  "Kabuto Yakushi": {
+   "kekkei": [
+    "None"
+   ]
+  },
+  "Kurotsuchi": {
+   "rank": [
+    "Jōnin"
+   ]
+  },
+  "Chōjūrō": {
+   "rank": [
+    "Jōnin"
+   ]
+  },
+  "Darui": {
+   "rank": [
+    "Jōnin"
+   ]
+  },
+  "Kurama": {
+   "status": [
+    "Alive"
+   ]
+  },
+  "Ōnoki": {
+   "status": [
+    "Alive"
+   ]
+  },
+  "Moegi Kazamatsuri": {
+   "kekkei": [
+    "None"
+   ],
+   "nature": [
+    "None"
+   ]
+  },
+  "Tonton": {
+   "gender": [
+    "Female"
+   ],
+   "village": [
+    "Konoha"
+   ]
+  },
+  "Izuna Uchiha": {
+   "village": [
+    "None"
+   ]
+  },
+  "Sasori": {
+   "jutsu": [
+    "Ninjutsu",
+    "Weapons",
+    "Puppetry"
+   ]
+  },
+  "Kankurō": {
+   "jutsu": [
+    "Ninjutsu",
+    "Weapons",
+    "Puppetry"
+   ]
+  },
+  "Chiyo": {
+   "jutsu": [
+    "Ninjutsu",
+    "Weapons",
+    "Sealing",
+    "Medical",
+    "Forbidden",
+    "Puppetry"
+   ]
+  },
+  "Third Kazekage": {
+   "arc": [
+    "Kazekage Rescue"
+   ]
+  }
+ }
+}

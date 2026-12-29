@@ -27,7 +27,7 @@ for (const j of order) {
   if (!hit || hit.similarity < (j.clip ? .87 : .65)) log[j.key] = { fail: r.error || 'no sure match', ...j.note }
   else {
     fs.writeFileSync(at(`inbox/${j.key}.${j.clip ? 'mp4' : 'jpg'}`), Buffer.from(await (await fetch((j.clip ? hit.video : hit.image) + '?size=l')).arrayBuffer()))
-    log[j.key] = { ...j.note, show: hit.anilist, ep: hit.episode, sim: +hit.similarity.toFixed(3) }
+    log[j.key] = { ...j.note, show: hit.anilist, ep: hit.episode, from: hit.from, to: hit.to, sim: +hit.similarity.toFixed(3) }
   }
   console.log(j.key, JSON.stringify(log[j.key])); fs.writeFileSync(at('collected.json'), JSON.stringify(log, null, 1))
 }

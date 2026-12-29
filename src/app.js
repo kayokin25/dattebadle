@@ -32,16 +32,16 @@ const DAY = Math.floor((Date.now() + 108e5) / 864e5)
 const today = m => { const l = SCHEDULE.days[m]; return l?.length ? CONTENT[m].find(x => x.id === l[Math.max(0, DAY - SCHEDULE.start) % l.length]) : null }
 const MODES = [['classic', 'Classic', 'Who is today’s character?'], ['jutsu', 'Jutsu', 'Who is using this jutsu?'], ['quote', 'Quote', 'Who said this?'], ['eye', 'Eye', 'Whose eye is this?'], ['fanfic', 'Fanfic', 'Who says this in the fic?']].filter(([k]) => today(k))
 
-// Progress lives in this browser: {day, play: {mode: {id, g: [guesses], tech, said}}, streak: {mode: [length, last day]}}
+// Progress lives in this browser: {day, play: {mode: {id, g: [guesses], tech, said, open: [opened hints]}}, streak: {mode: [length, last day]}}
 let saved = {}
 try { saved = JSON.parse(localStorage.dattebadle) || {} } catch {}
 const S = { mode: MODES[0][0], busy: null }
 for (const [m] of MODES) {
   const item = today(m), p = saved.day === DAY && saved.play?.[m]?.id === item.id ? saved.play[m] : {}, [n, last] = saved.streak?.[m] || [0, 0]
-  S[m] = { ...item, answer: byId(item.char), guesses: (p.g || []).map(byId).filter(Boolean), tech: p.tech || null, said: p.said || '', colour: false, streak: last >= DAY - 1 ? n : 0, last }
+  S[m] = { ...item, answer: byId(item.char), guesses: (p.g || []).map(byId).filter(Boolean), tech: p.tech || null, said: p.said || '', open: p.open || [], colour: false, streak: last >= DAY - 1 ? n : 0, last }
 }
-const hintsOf = m => (m === 'fanfic' ? [[2, 'Fic', S[m].fic], [4, 'Author', S[m].author]] : [[2, 'Scene', S[m].scene], [4, 'Arc', S[m].arc]]).filter(h => h[2])
-const save = () => { try { localStorage.dattebadle = JSON.stringify({ day: DAY, play: Object.fromEntries(MODES.map(([m]) => [m, { id: S[m].id, g: S[m].guesses.map(c => c.id), tech: S[m].tech, said: S[m].said }])), streak: { ...saved.streak, ...Object.fromEntries(MODES.map(([m]) => [m, [S[m].streak, S[m].last]])) } }) } catch {} }
+const hintsOf = m => [[5, 'Said to', S[m].to], m === 'fanfic' ? [10, 'Place', S[m].place] : [10, 'Arc', S[m].arc]]
+const save = () => { try { localStorage.dattebadle = JSON.stringify({ day: DAY, play: Object.fromEntries(MODES.map(([m]) => [m, { id: S[m].id, g: S[m].guesses.map(c => c.id), tech: S[m].tech, said: S[m].said, open: S[m].open }])), streak: { ...saved.streak, ...Object.fromEntries(MODES.map(([m]) => [m, [S[m].streak, S[m].last]])) } }) } catch {} }
 const JUTSU = S.jutsu && NAMES.find(n => n[0] === S.jutsu.title)
 const solved = m => S[m].guesses.includes(S[m].answer)
 const doneModes = () => MODES.filter(([k]) => solved(k)).length
@@ -94,7 +94,7 @@ function bonus() {
 }
 function quoteBoard(m) {
   const q = S[m], k = misses(m).length, won = solved(m)
-  return `<figure class="panel saying"><blockquote>${esc(q.text)}</blockquote><ul class="hints">${hintsOf(m).map(([at, t, v]) => `<li><b>${t}:</b> ${won || k >= at ? esc(v) : `after ${at} misses`}</li>`).join('')}</ul>${won && q.link ? `<p><a href="${esc(q.link)}" target="_blank" rel="noopener noreferrer">Read the fic</a></p>` : ''}</figure>`
+  return `<figure class="panel saying"><blockquote>${esc(q.text)}</blockquote><ul class="hints">${hintsOf(m).map(([at, t, v], i) => `<li>${won || q.open.includes(i) ? `<b>${t}:</b> ${esc(v)}` : k >= at ? `<button class="btn small" data-hint="${i}">Show hint: ${t.toLowerCase()}</button>` : `<b>${t}:</b> hint after ${at} misses`}</li>`).join('')}</ul>${won && q.fic ? `<p>From <cite>${esc(q.fic)}</cite></p>` : ''}${won && q.link ? `<p><a href="${esc(q.link)}" target="_blank" rel="noopener noreferrer">Read the fic</a></p>` : ''}</figure>`
 }
 function eyeBoard() {
   const won = solved('eye'), e = S.eye, zoom = won ? 1 : Math.max(e.min, e.zoom - misses('eye').length * (e.zoom - e.min) / 7) // at e.min the second eye is still outside the frame
@@ -172,7 +172,7 @@ $('[data-guess]').onsubmit = e => { e.preventDefault(); if (hits[at]) pick(hits[
 
 let userPaused = false
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-go],[data-pick],[data-pause],[data-reveal],[data-results],[data-close],[data-copy]')
+  const t = e.target.closest('[data-go],[data-pick],[data-pause],[data-reveal],[data-results],[data-close],[data-copy],[data-hint]')
   if (e.target.id === 'results') return e.target.close()
   if (!t) { if (!e.target.closest('[data-guess]')) close(); return }
   const d = t.dataset
@@ -180,6 +180,7 @@ document.addEventListener('click', e => {
   if (d.pick) pick(d.pick)
   if ('pause' in d) { const v = $('video'); userPaused = !v.paused; userPaused ? v.pause() : v.play(); t.textContent = userPaused ? 'Play' : 'Pause' }
   if ('reveal' in d) { S.jutsu.tech = 'gave'; bonusDone() }
+  if (d.hint) { S[S.mode].open.push(+d.hint); save(); render({ focus: '#name' }) }
   if ('results' in d) results()
   if ('close' in d) $('#results').close()
   if ('copy' in d) navigator.clipboard.writeText(shareText()).then(() => t.textContent = 'Copied', () => t.textContent = 'The browser blocked copying')

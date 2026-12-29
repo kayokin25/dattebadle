@@ -11,6 +11,7 @@ const CONTENT = {
 const NAMES = json('src/jutsu-names.json'), bad = []
 for (const [m, l] of Object.entries(CONTENT)) { l.forEach(x => ids.has(x.char) || bad.push(`${m}: unknown character ${x.char}`)); if (new Set(l.map(x => x.id)).size !== l.length) bad.push(m + ': repeated id') }
 CONTENT.jutsu.forEach(j => { if (!NAMES.some(n => n[0] === j.title)) bad.push('jutsu: no such name ' + j.title); if (!fs.existsSync(at(`media/jutsu/${j.id}.mp4`))) bad.push('jutsu: no clip ' + j.id) })
+for (const m of ['quote', 'fanfic']) CONTENT[m].forEach(q => { if (!q.to || !(q.arc || q.place)) bad.push(m + ': no hint ' + q.id) })
 CONTENT.eye.forEach(e => {
   if (!fs.existsSync(at('media/eyes/' + e.file))) bad.push('eye: no file ' + e.file)
   if (!(e.min >= 1 && e.zoom >= e.min && e.ar > 0)) bad.push('eye: bad zoom, min or ar ' + e.id)

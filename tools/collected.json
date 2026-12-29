@@ -1,0 +1,293 @@
+{
+ "jutsu-shinra-tensei": {
+  "title": "Shinra Tensei",
+  "char": "nagato",
+  "show": 1735,
+  "ep": "173|393",
+  "sim": 0.992
+ },
+ "jutsu-night-guy": {
+  "title": "Night Guy",
+  "char": "might-guy",
+  "show": 1735,
+  "ep": "421|641",
+  "sim": 0.929
+ },
+ "jutsu-kirin": {
+  "fail": "no sure match",
+  "tries": 1,
+  "title": "Kirin",
+  "char": "sasuke-uchiha"
+ },
+ "face-kabuto-yakushi": {
+  "char": "kabuto-yakushi",
+  "show": 1735,
+  "ep": "264|484",
+  "sim": 0.877
+ },
+ "jutsu-demonic-mirroring-ice-crystals": {
+  "title": "Demonic Mirroring Ice Crystals",
+  "char": "haku",
+  "show": 1735,
+  "ep": "216|436",
+  "sim": 0.98
+ },
+ "jutsu-paper-person-of-god-technique": {
+  "fail": "no sure match",
+  "tries": 1,
+  "title": "Paper Person of God Technique",
+  "char": "konan"
+ },
+ "jutsu-c3": {
+  "title": "C3",
+  "char": "deidara",
+  "show": 1735,
+  "ep": "5|225",
+  "sim": 0.98
+ },
+ "jutsu-red-secret-technique-performance-of-a-hundred-puppets": {
+  "fail": "no sure match",
+  "tries": 1,
+  "title": "Red Secret Technique: Performance of a Hundred Puppets",
+  "char": "sasori"
+ },
+ "jutsu-sage-art-wood-release-true-several-thousand-hands": {
+  "title": "Sage Art Wood Release: True Several Thousand Hands",
+  "char": "hashirama-senju",
+  "show": 1735,
+  "ep": "369|589",
+  "sim": 0.988
+ },
+ "jutsu-tsukuyomi": {
+  "title": "Tsukuyomi",
+  "char": "itachi-uchiha",
+  "show": 20,
+  "ep": 82,
+  "sim": 0.913
+ },
+ "jutsu-gentle-step-twin-lion-fists": {
+  "title": "Gentle Step Twin Lion Fists",
+  "char": "hinata-hyuga",
+  "show": 1735,
+  "ep": "373|593",
+  "sim": 0.933
+ },
+ "jutsu-evening-elephant": {
+  "title": "Evening Elephant",
+  "char": "might-guy",
+  "show": 1735,
+  "ep": "420|640",
+  "sim": 0.992
+ },
+ "jutsu-water-prison-shark-dance-technique": {
+  "title": "Water Prison Shark Dance Technique",
+  "char": "kisame-hoshigaki",
+  "show": 1735,
+  "ep": "207|427",
+  "sim": 0.934
+ },
+ "face-danzo-shimura": {
+  "char": "danzo-shimura",
+  "show": 1735,
+  "ep": "160|380",
+  "sim": 0.883
+ },
+ "jutsu-eight-branches-technique": {
+  "fail": "no sure match",
+  "tries": 1,
+  "title": "Eight Branches Technique",
+  "char": "orochimaru"
+ },
+ "jutsu-storm-release-laser-circus": {
+  "title": "Storm Release: Laser Circus",
+  "char": "darui",
+  "show": 1735,
+  "ep": "269|489",
+  "sim": 0.984
+ },
+ "jutsu-curse-technique-death-controlling-possessed-blood": {
+  "fail": "no sure match",
+  "tries": 1,
+  "title": "Curse Technique: Death Controlling Possessed Blood",
+  "char": "hidan"
+ },
+ "jutsu-super-beast-imitating-drawing": {
+  "title": "Super Beast Imitating Drawing",
+  "char": "sai",
+  "show": 1735,
+  "ep": "33|253",
+  "sim": 0.968
+ },
+ "face-kiba-inuzuka": {
+  "char": "kiba-inuzuka",
+  "show": 1735,
+  "ep": "403|623",
+  "sim": 0.883
+ },
+ "jutsu-tengai-shinsei": {
+  "title": "Tengai Shinsei",
+  "char": "madara-uchiha",
+  "show": 1735,
+  "ep": "322|542",
+  "sim": 0.988
+ },
+ "face-kaguya-otsutsuki": {
+  "char": "kaguya-otsutsuki",
+  "show": 1735,
+  "ep": 463,
+  "sim": 0.945
+ },
+ "jutsu-adamantine-sealing-chains": {
+  "title": "Adamantine Sealing Chains",
+  "char": "kushina-uzumaki",
+  "show": 1735,
+  "ep": "248,249|468,469",
+  "sim": 0.985
+ },
+ "face-akamaru": {
+  "char": "akamaru",
+  "show": 1735,
+  "ep": "240|460",
+  "sim": 0.946
+ },
+ "jutsu-lightning-cutter": {
+  "title": "Lightning Cutter",
+  "char": "kakashi-hatake",
+  "show": 1735,
+  "ep": "84|304",
+  "sim": 0.976
+ },
+ "jutsu-white-secret-technique-the-chikamatsu-collection-of-ten-puppets": {
+  "title": "White Secret Technique: The Chikamatsu Collection of Ten Puppets",
+  "char": "chiyo",
+  "show": 1735,
+  "ep": "263|483",
+  "sim": 0.992
+ },
+ "face-isobu": {
+  "char": "isobu",
+  "show": 1735,
+  "ep": "337|557",
+  "sim": 0.984
+ },
+ "jutsu-c4": {
+  "title": "C4",
+  "char": "deidara",
+  "show": 1735,
+  "ep": "124|344",
+  "sim": 0.984
+ },
+ "jutsu-spider-war-bow-terrible-split": {
+  "title": "Spider War Bow: Terrible Split",
+  "char": "kidomaru",
+  "show": 20,
+  "ep": 116,
+  "sim": 0.992
+ },
+ "face-tayuya": {
+  "char": "tayuya",
+  "show": 20,
+  "ep": 108,
+  "sim": 0.936
+ },
+ "jutsu-morning-peacock": {
+  "fail": "no sure match",
+  "tries": 1,
+  "title": "Morning Peacock",
+  "char": "might-guy"
+ },
+ "jutsu-sand-waterfall-funeral": {
+  "title": "Sand Waterfall Funeral",
+  "char": "gaara",
+  "show": 20,
+  "ep": 50,
+  "sim": 0.972
+ },
+ "jutsu-iron-sand-gathering-assault": {
+  "title": "Iron Sand Gathering Assault",
+  "char": "third-kazekage",
+  "show": 1735,
+  "ep": "22,23|242,243",
+  "sim": 0.984
+ },
+ "jutsu-boil-release-skilled-mist-technique": {
+  "title": "Boil Release: Skilled Mist Technique",
+  "char": "mei-terumi",
+  "show": 1735,
+  "ep": "204|424",
+  "sim": 0.968
+ },
+ "jutsu-summoning-quick-beheading-dance": {
+  "title": "Summoning: Quick Beheading Dance",
+  "char": "temari",
+  "show": 20,
+  "ep": 125,
+  "sim": 0.98
+ },
+ "jutsu-earth-grudge-fear": {
+  "title": "Earth Grudge Fear",
+  "char": "kakuzu",
+  "show": 1735,
+  "ep": "88|308",
+  "sim": 0.992
+ },
+ "jutsu-steaming-danger-tyranny": {
+  "title": "Steaming Danger Tyranny",
+  "char": "gengetsu-hozuki",
+  "show": 1735,
+  "ep": "302|522",
+  "sim": 0.988
+ },
+ "jutsu-bansho-ten-in": {
+  "title": "Banshō Ten'in",
+  "char": "nagato",
+  "show": 1735,
+  "ep": "159|379",
+  "sim": 0.992
+ },
+ "jutsu-harem-technique": {
+  "fail": "no sure match",
+  "tries": 1,
+  "title": "Harem Technique",
+  "char": "naruto-uzumaki"
+ },
+ "jutsu-dance-of-the-shikigami": {
+  "title": "Dance of the Shikigami",
+  "char": "konan",
+  "show": 1735,
+  "ep": "129,130|349,350",
+  "sim": 0.961
+ },
+ "face-shukaku": {
+  "char": "shukaku",
+  "show": 1735,
+  "ep": "333|553",
+  "sim": 0.98
+ },
+ "jutsu-dance-of-the-crescent-moon": {
+  "fail": "no sure match",
+  "tries": 1,
+  "title": "Dance of the Crescent Moon",
+  "char": "hayate-gekko"
+ },
+ "face-inoichi-yamanaka": {
+  "char": "inoichi-yamanaka",
+  "show": 1735,
+  "ep": "407|627",
+  "sim": 0.961
+ },
+ "jutsu-scorch-release-extremely-steaming-murder": {
+  "title": "Scorch Release: Extremely Steaming Murder",
+  "char": "pakura",
+  "show": 1735,
+  "ep": "265|485",
+  "sim": 0.988
+ },
+ "jutsu-butterfly-bullet-bombing": {
+  "title": "Butterfly Bullet Bombing",
+  "char": "choji-akimichi",
+  "show": 1735,
+  "ep": "273,274|493,494",
+  "sim": 0.984
+ }
+}

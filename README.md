@@ -15,6 +15,7 @@
     node src/match.test.cjs       проверка названий техник
     node tools/characters.mjs     пересобрать персонажей из данных вики и правок
     node tools/collect.mjs        найти новые кадры и клипы, до 100 поисков в сутки
+    node tools/crop.mjs           вырезать портреты из найденных кадров
 
 ## Как добавлять
 

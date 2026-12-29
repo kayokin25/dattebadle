@@ -21,5 +21,13 @@
 {"id":"choji-akimichi","char":"choji-akimichi","file":"choji-akimichi.jpg","x":43.5,"y":39,"zoom":4,"wide":true},
 {"id":"sasori","char":"sasori","file":"sasori.jpg","x":43.5,"y":45,"zoom":6,"wide":false},
 {"id":"might-guy","char":"might-guy","file":"might-guy.jpg","x":43.5,"y":40.5,"zoom":7,"wide":true},
-{"id":"konan","char":"konan","file":"konan.jpg","x":49,"y":42,"zoom":7,"wide":true}
+{"id":"konan","char":"konan","file":"konan.jpg","x":49,"y":42,"zoom":7,"wide":true},
+{"id":"kabuto-yakushi","char":"kabuto-yakushi","file":"kabuto-yakushi.jpg","x":43,"y":55,"zoom":6,"wide":true},
+{"id":"danzo-shimura","char":"danzo-shimura","file":"danzo-shimura.jpg","x":55,"y":32,"zoom":7,"wide":true},
+{"id":"kiba-inuzuka","char":"kiba-inuzuka","file":"kiba-inuzuka.jpg","x":43.5,"y":44,"zoom":7,"wide":true},
+{"id":"kaguya-otsutsuki","char":"kaguya-otsutsuki","file":"kaguya-otsutsuki.jpg","x":44,"y":39,"zoom":7,"wide":true},
+{"id":"tayuya","char":"tayuya","file":"tayuya.jpg","x":57,"y":43,"zoom":6,"wide":false},
+{"id":"inoichi-yamanaka","char":"inoichi-yamanaka","file":"inoichi-yamanaka.jpg","x":44.5,"y":43,"zoom":7,"wide":true},
+{"id":"tobirama-senju","char":"tobirama-senju","file":"tobirama-senju.jpg","x":41,"y":47,"zoom":5,"wide":true},
+{"id":"sakura-haruno-2","char":"sakura-haruno","file":"sakura-haruno-2.jpg","x":40,"y":59,"zoom":7,"wide":false}
 ]

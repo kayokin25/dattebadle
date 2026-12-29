@@ -1,14 +1,27 @@
 [
- {
-  "id": "sand-binding-coffin",
-  "char": "gaara",
-  "title": "Sand Binding Coffin",
-  "wide": false
- },
- {
-  "id": "shinra-tensei",
-  "char": "nagato",
-  "title": "Shinra Tensei",
-  "wide": true
- }
+{"id":"sand-binding-coffin","char":"gaara","title":"Sand Binding Coffin","wide":false},
+{"id":"shinra-tensei","char":"nagato","title":"Shinra Tensei","wide":true},
+{"id":"night-guy","char":"might-guy","title":"Night Guy","wide":true},
+{"id":"demonic-mirroring-ice-crystals","char":"haku","title":"Demonic Mirroring Ice Crystals","wide":true},
+{"id":"c3","char":"deidara","title":"C3","wide":false},
+{"id":"sage-art-wood-release-true-several-thousand-hands","char":"hashirama-senju","title":"Sage Art Wood Release: True Several Thousand Hands","wide":true},
+{"id":"tsukuyomi","char":"itachi-uchiha","title":"Tsukuyomi","wide":false},
+{"id":"gentle-step-twin-lion-fists","char":"hinata-hyuga","title":"Gentle Step Twin Lion Fists","wide":true},
+{"id":"evening-elephant","char":"might-guy","title":"Evening Elephant","wide":true},
+{"id":"storm-release-laser-circus","char":"darui","title":"Storm Release: Laser Circus","wide":true},
+{"id":"super-beast-imitating-drawing","char":"sai","title":"Super Beast Imitating Drawing","wide":false},
+{"id":"tengai-shinsei","char":"madara-uchiha","title":"Tengai Shinsei","wide":true},
+{"id":"adamantine-sealing-chains","char":"kushina-uzumaki","title":"Adamantine Sealing Chains","wide":true},
+{"id":"lightning-cutter","char":"kakashi-hatake","title":"Lightning Cutter","wide":true},
+{"id":"c4","char":"deidara","title":"C4","wide":true},
+{"id":"spider-war-bow-terrible-split","char":"kidomaru","title":"Spider War Bow: Terrible Split","wide":false},
+{"id":"sand-waterfall-funeral","char":"gaara","title":"Sand Waterfall Funeral","wide":false},
+{"id":"iron-sand-gathering-assault","char":"third-kazekage","title":"Iron Sand Gathering Assault","wide":false},
+{"id":"boil-release-skilled-mist-technique","char":"mei-terumi","title":"Boil Release: Skilled Mist Technique","wide":true},
+{"id":"summoning-quick-beheading-dance","char":"temari","title":"Summoning: Quick Beheading Dance","wide":false},
+{"id":"earth-grudge-fear","char":"kakuzu","title":"Earth Grudge Fear","wide":true},
+{"id":"steaming-danger-tyranny","char":"gengetsu-hozuki","title":"Steaming Danger Tyranny","wide":true},
+{"id":"dance-of-the-shikigami","char":"konan","title":"Dance of the Shikigami","wide":true},
+{"id":"scorch-release-extremely-steaming-murder","char":"pakura","title":"Scorch Release: Extremely Steaming Murder","wide":true},
+{"id":"butterfly-bullet-bombing","char":"choji-akimichi","title":"Butterfly Bullet Bombing","wide":true}
 ]
